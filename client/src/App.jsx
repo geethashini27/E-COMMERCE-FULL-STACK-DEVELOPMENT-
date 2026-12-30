@@ -4,6 +4,7 @@ import './App.css'
 
 function App() {
   const [apiStatus, setApiStatus] = useState('Checking connection...')
+  const [isConnected, setIsConnected] = useState(false)
 
   useEffect(() => {
     fetch('http://localhost:5000/api/health')
@@ -15,11 +16,37 @@ function App() {
       })
       .then((data) => {
         setApiStatus(data.message)
+        setIsConnected(true)
       })
       .catch(() => {
         setApiStatus('Backend not connected')
+        setIsConnected(false)
       })
   }, [])
+
+  const collections = [
+    {
+      name: 'Traditional Treasures',
+      description: 'Heritage in every detail',
+      image:
+        'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700',
+      alt: 'Traditional gold jewellery',
+    },
+    {
+      name: 'Modern Elegance',
+      description: 'Beauty in simplicity',
+      image:
+        'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700',
+      alt: 'Modern jewellery collection',
+    },
+    {
+      name: 'Bridal Dreams',
+      description: 'Made for unforgettable moments',
+      image:
+        'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700',
+      alt: 'Bridal jewellery',
+    },
+  ]
 
   return (
     <div className="website">
@@ -29,13 +56,13 @@ function App() {
         ✦ Discover jewellery that tells your story ✦
       </div>
 
-      {/* Navigation Bar */}
+      {/* Navigation */}
       <nav className="navbar">
 
-        <div className="brand">
+        <a href="#home" className="brand">
           VELVETRA <span>JEWELS</span>
           <small>TIMELESS HERITAGE. MODERN GRACE.</small>
-        </div>
+        </a>
 
         <div className="nav-links">
           <a href="#home">HOME</a>
@@ -45,14 +72,14 @@ function App() {
         </div>
 
         <div className="nav-icons">
-          <span>♡</span>
-          <span>🛍</span>
+          <a href="#collections" aria-label="Explore favourites">♡</a>
+          <a href="#collections" aria-label="Shopping bag">♧</a>
         </div>
 
       </nav>
 
       {/* Backend API Status */}
-      <div className="api-status">
+      <div className={`api-status ${isConnected ? 'connected' : 'disconnected'}`}>
         <span className="status-dot"></span>
         API Status: {apiStatus}
       </div>
@@ -104,59 +131,67 @@ function App() {
 
         <h2>Explore Our Collections</h2>
 
+        <p className="section-description">
+          Discover jewellery that celebrates your style,
+          traditions and beautiful moments.
+        </p>
+
         <div className="collection-grid">
 
-          <div className="collection-card">
-            <img
-              src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"
-              alt="Traditional jewellery"
-            />
-            <h3>Traditional Treasures</h3>
-            <p>Heritage in every detail</p>
-          </div>
+          {collections.map((item) => (
+            <div className="collection-card" key={item.name}>
 
-          <div className="collection-card">
-            <img
-              src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"
-              alt="Modern jewellery"
-            />
-            <h3>Modern Elegance</h3>
-            <p>Beauty in simplicity</p>
-          </div>
+              <div className="collection-image">
+                <img src={item.image} alt={item.alt} />
+              </div>
 
-          <div className="collection-card">
-            <img
-              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
-              alt="Bridal jewellery"
-            />
-            <h3>Bridal Dreams</h3>
-            <p>Made for unforgettable moments</p>
-          </div>
+              <h3>{item.name}</h3>
+
+              <p>{item.description}</p>
+
+            </div>
+          ))}
 
         </div>
 
       </section>
 
       {/* About Section */}
-      <section className="collections" id="about">
+      <section className="about-section" id="about">
 
-        <p className="eyebrow">OUR STORY</p>
+        <div className="about-content">
 
-        <h2>Beauty Beyond Trends</h2>
+          <p className="eyebrow">OUR STORY</p>
 
-        <p className="hero-description" style={{ margin: '0 auto' }}>
-          At VELVETRA JEWELS, we bring together traditional
-          craftsmanship and contemporary elegance to celebrate
-          every special moment in life.
-        </p>
+          <h2>Beauty Beyond Trends</h2>
+
+          <p>
+            At VELVETRA JEWELS, we bring together traditional
+            craftsmanship and contemporary elegance to celebrate
+            every special moment in life.
+          </p>
+
+          <a href="#collections" className="about-button">
+            DISCOVER OUR COLLECTIONS ↗
+          </a>
+
+        </div>
 
       </section>
 
       {/* Footer */}
       <footer id="contact">
-        <h3>VELVETRA JEWELS</h3>
+
+        <h2>VELVETRA <span>JEWELS</span></h2>
+
         <p>Timeless Heritage. Modern Grace.</p>
-        <p>© 2026 VELVETRA JEWELS. All Rights Reserved.</p>
+
+        <div className="footer-line"></div>
+
+        <p className="copyright">
+          © 2026 VELVETRA JEWELS. All Rights Reserved.
+        </p>
+
       </footer>
 
     </div>

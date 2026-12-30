@@ -1,3 +1,105 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* GLOBAL STYLES */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F5F0E8;
+  color: #102D29;
+}
+
+.website {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ANNOUNCEMENT BAR */
+
+.announcement {
+  background: #102D29;
+  color: #C58B78;
+  text-align: center;
+  padding: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+  background: #F5F0E8;
+  border-bottom: 1px solid #ded5c9;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #102D29;
+  text-decoration: none;
+}
+
+.brand span,
+footer h2 span {
+  color: #C58B78;
+}
+
+.brand small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #102D29;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #C58B78;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-icons a {
+  text-decoration: none;
+  color: #102D29;
+  font-size: 24px;
+}
+
+/* API STATUS */
+
 .api-status {
   background: #dce9df;
   color: #102D29;
@@ -11,7 +113,320 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #23834b;
+  background: #C58B78;
   border-radius: 50%;
-  margin-right: 7px;
+  margin-right: 8px;
+}
+
+.api-status.connected .status-dot {
+  background: #23834b;
+}
+
+.api-status.disconnected {
+  background: #f4dddd;
+  color: #8b2929;
+}
+
+.api-status.disconnected .status-dot {
+  background: #c62828;
+}
+
+/* HERO SECTION */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 65px 7%;
+  gap: 60px;
+  background: #EAE3D8;
+}
+
+.hero-content {
+  padding: 30px 0;
+}
+
+.eyebrow {
+  color: #A76F5D;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1.12;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #A76F5D;
+  font-style: italic;
+}
+
+.hero-description {
+  color: #59645C;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 390px;
+  margin-bottom: 35px;
+}
+
+.shop-button {
+  display: inline-block;
+  background: #102D29;
+  color: #F5F0E8;
+  padding: 17px 27px;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.shop-button:hover {
+  background: #C58B78;
+  color: #102D29;
+}
+
+.hero-image {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px;
+  background: rgba(16, 45, 41, 0.88);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* COLLECTIONS SECTION */
+
+.collections {
+  padding: 85px 7%;
+  text-align: center;
+  background: #F5F0E8;
+}
+
+.collections h2,
+.about-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.section-description {
+  color: #756C63;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 45px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: left;
+}
+
+.collection-card {
+  overflow: hidden;
+}
+
+.collection-image {
+  height: 320px;
+  overflow: hidden;
+}
+
+.collection-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.collection-card:hover img {
+  transform: scale(1.06);
+}
+
+.collection-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin-top: 18px;
+}
+
+.collection-card p {
+  color: #8A766D;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+  background: #102D29;
+  color: #F5F0E8;
+  padding: 90px 10%;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 700px;
+  margin: auto;
+}
+
+.about-content h2 {
+  color: #F5F0E8;
+  margin-bottom: 25px;
+}
+
+.about-content > p:not(.eyebrow) {
+  color: #D5D0C5;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+.about-button {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 1px solid #C58B78;
+  color: #C58B78;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.about-button:hover {
+  background: #C58B78;
+  color: #102D29;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0B211E;
+  color: #F5F0E8;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+footer p {
+  color: #C58B78;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.footer-line {
+  width: 80px;
+  height: 1px;
+  background: #C58B78;
+  margin: 25px auto;
+}
+
+footer .copyright {
+  font-size: 10px;
+  color: #B8B0A6;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .hero-image {
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 6%;
+    gap: 30px;
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .collections {
+    padding: 55px 6%;
+  }
+
+  .collections h2,
+  .about-content h2 {
+    font-size: 32px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .collection-image {
+    height: 350px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 21px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-image {
+    height: 280px;
+  }
 }
